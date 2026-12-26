@@ -1,0 +1,27 @@
+name: Real Ads
+on:
+  push:
+    paths: ['.github/workflows/ads.yml']
+permissions:
+  contents: write
+  actions: write
+jobs:
+  ads:
+    runs-on: ubuntu-latest
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          sed -i 's|ca-app-pub-3940256099942544~3347511713|ca-app-pub-9943735502059178~2255505816|' AndroidManifest.xml
+          sed -i 's|ca-app-pub-3940256099942544/6300978111|ca-app-pub-9943735502059178/8449058271|' MainActivity.java
+          git config user.name bot
+          git config user.email bot@users.noreply.github.com
+          git commit -am "Real AdMob IDs"
+          git push
+          gh workflow run build.yml
+          sleep 30
+          ID=$(gh run list --workflow build.yml --event workflow_dispatch --limit 1 --json databaseId --jq '.[0].databaseId')
+          gh run watch $ID --exit-status
+          gh run download $ID -n calculator-apk
+          gh release create v2 app-debug.apk --title v2 --notes "Real ads"
