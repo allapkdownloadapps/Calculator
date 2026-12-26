@@ -18,7 +18,7 @@ import java.math.MathContext;
 public class MainActivity extends Activity {
 
     // Google ka TEST banner ID. Publish karte waqt apna Ad Unit ID daalein.
-    private static final String BANNER_ID = "ca-app-pub-3940256099942544/6300978111";
+    private static final String BANNER_ID = "ca-app-pub-9943735502059178/8449058271";
 
     private String exp = "";
     private boolean showingResult = false;

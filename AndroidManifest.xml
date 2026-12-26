@@ -9,7 +9,7 @@
         <!-- TEST App ID: publish se pehle apna AdMob App ID daalein -->
         <meta-data
             android:name="com.google.android.gms.ads.APPLICATION_ID"
-            android:value="ca-app-pub-3940256099942544~3347511713" />
+            android:value="ca-app-pub-9943735502059178~2255505816" />
 
         <activity android:name=".MainActivity" android:exported="true">
             <intent-filter>
